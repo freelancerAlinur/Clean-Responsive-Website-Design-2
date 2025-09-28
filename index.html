@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- <script src="https://static.readdy.ai/static/e.js"></script> -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Vegas Travel - Unlock the Best Deals</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e40af'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.6s ease-out;
+        }
+
+        .animate-counter {
+            animation: counter 2s ease-out;
+        }
+
+        .animate-progress {
+            animation: progress 2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes counter {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes progress {
+            from {
+                width: 0%;
+            }
+            to {
+                width: var(--progress-width);
+            }
+        }
+
+        /* Hero Section Animations */
+
+        .hero-section {
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroZoom {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.05);
+            }
+        }
+
+        .hero-overlay {
+            animation: overlayPulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes overlayPulse {
+            0% {
+                background-color: rgba(0, 0, 0, 0.4);
+            }
+            100% {
+                background-color: rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        /* Video Animations */
+
+        .hero-video {
+            animation: videoZoom 25s ease-in-out infinite alternate;
+        }
+
+        @keyframes videoZoom {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.1);
+            }
+        }
+
+        .floating-video {
+            animation: floatVideo 6s ease-in-out infinite;
+        }
+
+        @keyframes floatVideo {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.7;
+            }
+            25% {
+                transform: translateY(-10px) rotate(1deg);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-5px) rotate(-1deg);
+                opacity: 0.6;
+            }
+            75% {
+                transform: translateY(-15px) rotate(0.5deg);
+                opacity: 0.9;
+            }
+        }
+
+        .floating-video:nth-child(3) {
+            animation-delay: -1s;
+        }
+
+        .floating-video:nth-child(4) {
+            animation-delay: -2s;
+        }
+
+        .floating-video:nth-child(5) {
+            animation-delay: -3s;
+        }
+
+        .floating-video:nth-child(6) {
+            animation-delay: -4s;
+        }
+
+        .video-frame-1 {
+            animation: frameRotate 8s linear infinite;
+        }
+
+        .video-frame-2 {
+            animation: frameRotate 10s linear infinite reverse;
+        }
+
+        .video-frame-3 {
+            animation: frameRotate 12s linear infinite;
+        }
+
+        @keyframes frameRotate {
+            0% {
+                transform: rotate(0deg) scale(1);
+                opacity: 0.3;
+            }
+            25% {
+                transform: rotate(90deg) scale(1.1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: rotate(180deg) scale(1);
+                opacity: 0.3;
+            }
+            75% {
+                transform: rotate(270deg) scale(0.9);
+                opacity: 0.4;
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+                opacity: 0.3;
+            }
+        }
+
+        .hero-video-btn {
+            animation: slideUpFade 1s ease-out 3s forwards;
+        }
+
+        .video-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .hero-particles {
+            background-image: radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.3), transparent), radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.2), transparent), radial-gradient(1px 1px at 90px 40px, rgba(255, 255, 255, 0.4), transparent), radial-gradient(1px 1px at 130px 80px, rgba(255, 255, 255, 0.3), transparent), radial-gradient(2px 2px at 160px 30px, rgba(255, 255, 255, 0.2), transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: particleFloat 15s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(0px) translateX(0px);
+            }
+            33% {
+                transform: translateY(-10px) translateX(10px);
+            }
+            66% {
+                transform: translateY(5px) translateX(-5px);
+            }
+            100% {
+                transform: translateY(0px) translateX(0px);
+            }
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid rgba(255, 255, 255, 0.75);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink-caret {
+            from,
+            to {
+                border-color: transparent;
+            }
+            50% {
+                border-color: rgba(255, 255, 255, 0.75);
+            }
+        }
+
+        .hero-subtitle {
+            animation: slideUpFade 1s ease-out 2s forwards;
+        }
+
+        @keyframes slideUpFade {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hero-button {
+            animation: slideUpFade 1s ease-out 2.5s forwards;
+        }
+
+        .pulse-glow {
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.5);
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 20px rgba(37, 99, 235, 0.5);
+            }
+            100% {
+                box-shadow: 0 0 30px rgba(37, 99, 235, 0.8), 0 0 40px rgba(37, 99, 235, 0.3);
+            }
+        }
+
+        .hero-scroll-indicator {
+            animation: slideUpFade 1s ease-out 3s forwards;
+        }
+
+        .scroll-dot {
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(8px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(4px);
+            }
+        }
+
+        /* Floating elements */
+
+        .hero-title::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: floatAround 8s ease-in-out infinite;
+        }
+
+        @keyframes floatAround {
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(30px, -20px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, -40px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-30px, -20px) rotate(270deg);
+            }
+        }
+
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(30, 64, 175, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: floatAround 10s ease-in-out infinite reverse;
+        }
+
+        .parallax {
+            transform: translateY(0px);
+            transition: transform 0.5s ease-out;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            width: 0%;
+            transition: width 2s ease-out;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .accordion-content.open {
+            max-height: 200px;
+        }
+
+        .step-line {
+            width: 0%;
+            transition: width 1s ease-out;
+        }
+
+        .step-line.animate {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+    <!-- Header Section -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center mr-3">
+                        <i class="ri-plane-line text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-semibold text-gray-900">Vacation Buddies</span>
+                </div>
+                <button class="w-8 h-8 flex flex-col items-center justify-center space-y-1 hover:bg-gray-100 rounded transition-colors">
+<div class="w-5 h-0.5 bg-gray-600"></div>
+<div class="w-5 h-0.5 bg-gray-600"></div>
+<div class="w-5 h-0.5 bg-gray-600"></div>
+</button>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden pt-16 hero-section">
+        <!-- Background Video -->
+        <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover hero-video">
+<source src="https://readdy.ai/api/search-image?query=stunning%20panoramic%20view%20of%20las%20vegas%20strip%20at%20sunset%20with%20bright%20city%20lights%20and%20iconic%20hotels%20casinos%20luxurious%20cityscape%20modern%20architecture%20vibrant%20neon%20signs%20clear%20sky%20urban%20skyline%20entertainment%20district%20nevada%20usa%20high%20quality%20photography%20cinematic%20lighting&width=1920&height=1080&seq=hero001&orientation=landscape" type="video/mp4">
+</video>
+        <!-- Fallback Background Image -->
+        <div class="absolute inset-0 hero-bg-fallback" style="background-image: url('https://readdy.ai/api/search-image?query=stunning%20panoramic%20view%20of%20las%20vegas%20strip%20at%20sunset%20with%20bright%20city%20lights%20and%20iconic%20hotels%20casinos%20luxurious%20cityscape%20modern%20architecture%20vibrant%20neon%20signs%20clear%20sky%20urban%20skyline%20entertainment%20district%20nevada%20usa%20high%20quality%20photography%20cinematic%20lighting&width=1920&height=1080&seq=hero001&orientation=landscape'); background-size: cover; background-position: center;"></div>
+
+        <!-- Floating Video Elements -->
+        <div class="absolute top-20 left-10 w-32 h-20 rounded-lg overflow-hidden shadow-lg floating-video opacity-75">
+            <video autoplay muted loop class="w-full h-full object-cover">
+<source src="https://readdy.ai/api/search-image?query=luxury%20hotel%20casino%20interior%20with%20elegant%20lobby%20golden%20lights%20modern%20architecture%20premium%20hospitality%20las%20vegas%20style%20cinematic%20video%20footage&width=320&height=180&seq=video001&orientation=landscape" type="video/mp4">
+</video>
+        </div>
+
+        <div class="absolute top-32 right-16 w-28 h-16 rounded-lg overflow-hidden shadow-lg floating-video opacity-70">
+            <video autoplay muted loop class="w-full h-full object-cover">
+<source src="https://readdy.ai/api/search-image?query=commercial%20airplane%20taking%20off%20from%20runway%20aviation%20travel%20flight%20departure%20blue%20sky%20clouds%20professional%20video%20footage&width=280&height=160&seq=video002&orientation=landscape" type="video/mp4">
+</video>
+        </div>
+
+        <div class="absolute bottom-32 left-20 w-36 h-24 rounded-lg overflow-hidden shadow-lg floating-video opacity-60">
+            <video autoplay muted loop class="w-full h-full object-cover">
+<source src="https://readdy.ai/api/search-image?query=happy%20travelers%20with%20luggage%20at%20airport%20terminal%20vacation%20travel%20lifestyle%20people%20enjoying%20trip%20departure%20lounge%20cinematic%20footage&width=360&height=240&seq=video003&orientation=landscape" type="video/mp4">
+</video>
+        </div>
+
+        <div class="absolute bottom-40 right-12 w-24 h-16 rounded-lg overflow-hidden shadow-lg floating-video opacity-65">
+            <video autoplay muted loop class="w-full h-full object-cover">
+<source src="https://readdy.ai/api/search-image?query=las%20vegas%20entertainment%20shows%20lights%20music%20performance%20stage%20colorful%20neon%20signs%20nightlife%20casino%20atmosphere%20cinematic%20video&width=240&height=160&seq=video004&orientation=landscape" type="video/mp4">
+</video>
+        </div>
+
+        <!-- Video Overlay Effects -->
+        <div class="absolute inset-0 bg-black bg-opacity-40 hero-overlay"></div>
+        <div class="absolute inset-0 hero-particles"></div>
+
+        <!-- Animated Video Frames -->
+        <div class="absolute top-1/4 left-8 w-20 h-20 border-2 border-white border-opacity-30 rounded-lg video-frame-1"></div>
+        <div class="absolute top-1/3 right-24 w-16 h-16 border-2 border-white border-opacity-25 rounded-lg video-frame-2"></div>
+        <div class="absolute bottom-1/3 left-16 w-24 h-24 border-2 border-white border-opacity-20 rounded-lg video-frame-3"></div>
+
+        <!-- Main Content -->
+        <div class="relative z-10 text-center text-white max-w-4xl mx-auto px-6">
+            <h1 class="text-6xl font-bold mb-6 hero-title">
+                <span class="inline-block typewriter">Unlock Free Access to Las Vegas' Best</span>
+            </h1>
+            <p class="text-xl mb-8 hero-subtitle opacity-0">Discover exclusive deals and experiences in the entertainment capital of the world</p>
+
+            <!-- Video Play Button -->
+            <div class="flex items-center justify-center space-x-4 mb-8">
+                <button class="bg-primary hover:bg-secondary text-white px-8 py-4 text-lg font-semibold !rounded-button whitespace-nowrap transition-all duration-300 hover:scale-105 hero-button opacity-0 pulse-glow">
+Get Started Today
+</button>
+                <button class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-6 py-4 !rounded-button whitespace-nowrap transition-all duration-300 hover:scale-105 hero-video-btn opacity-0 backdrop-blur-sm">
+<i class="ri-play-fill mr-2"></i>
+Watch Video
+</button>
+            </div>
+
+            <div class="mt-12 hero-scroll-indicator opacity-0">
+                <div class="w-6 h-10 border-2 border-white rounded-full mx-auto relative">
+                    <div class="w-1 h-3 bg-white rounded-full absolute top-2 left-1/2 transform -translate-x-1/2 scroll-dot"></div>
+                </div>
+                <p class="text-sm mt-2">Scroll to explore</p>
+            </div>
+        </div>
+
+        <!-- Video Modal -->
+        <div class="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center video-modal opacity-0 pointer-events-none transition-all duration-300">
+            <div class="relative max-w-4xl w-full mx-4">
+                <button class="absolute -top-12 right-0 text-white text-2xl hover:text-gray-300 video-close">
+<i class="ri-close-line"></i>
+</button>
+                <video controls class="w-full rounded-lg modal-video">
+<source src="https://readdy.ai/api/search-image?query=las%20vegas%20travel%20promotional%20video%20showcasing%20strip%20hotels%20casinos%20entertainment%20shows%20flights%20booking%20vacation%20packages%20luxury%20experiences%20cinematic%20presentation&width=1280&height=720&seq=modal-video&orientation=landscape" type="video/mp4">
+</video>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent"></div>
+    </section>
+    <!-- Featured Deals Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Get Your Flight to Las Vegas Booked for Only $99.99</h2>
+                <p class="text-xl text-gray-600">Limited time offer - Book now and save big on your Vegas adventure</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <img src="https://readdy.ai/api/search-image?query=modern%20commercial%20airplane%20flying%20above%20clouds%20blue%20sky%20aviation%20travel%20flight%20booking%20airline%20industry%20professional%20photography%20clean%20white%20background%20high%20quality%20image&width=400&height=250&seq=flight001&orientation=landscape"
+                        alt="Flight Deal" class="w-full h-48 object-cover object-top">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Economy Flight</h3>
+                        <p class="text-gray-600 mb-4">Round trip from major cities</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-primary">$99.99</span>
+                            <button class="bg-primary hover:bg-secondary text-white px-6 py-2 !rounded-button whitespace-nowrap transition-colors">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <img src="https://readdy.ai/api/search-image?query=luxurious%20hotel%20suite%20bedroom%20with%20city%20view%20elegant%20interior%20design%20modern%20furniture%20comfortable%20bed%20premium%20hospitality%20accommodation%20las%20vegas%20style%20clean%20bright%20lighting&width=400&height=250&seq=hotel001&orientation=landscape"
+                        alt="Hotel Deal" class="w-full h-48 object-cover object-top">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Premium Hotel</h3>
+                        <p class="text-gray-600 mb-4">3 nights at 4-star resort</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-primary">$299.99</span>
+                            <button class="bg-primary hover:bg-secondary text-white px-6 py-2 !rounded-button whitespace-nowrap transition-colors">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <img src="https://readdy.ai/api/search-image?query=complete%20travel%20package%20vacation%20bundle%20suitcase%20passport%20tickets%20travel%20accessories%20organized%20layout%20tourism%20holiday%20planning%20professional%20product%20photography%20clean%20background&width=400&height=250&seq=package001&orientation=landscape"
+                        alt="Package Deal" class="w-full h-48 object-cover object-top">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Complete Package</h3>
+                        <p class="text-gray-600 mb-4">Flight + Hotel + Activities</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-primary">$599.99</span>
+                            <button class="bg-primary hover:bg-secondary text-white px-6 py-2 !rounded-button whitespace-nowrap transition-colors">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Statistics Section -->
+    <section class="py-20 bg-gradient-to-r from-cyan-50 to-blue-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Why Choose Us for Your Vegas Trip</h2>
+                <p class="text-xl text-gray-600">Trusted by thousands of travelers worldwide</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 bg-primary rounded-full flex items-center justify-center">
+                        <i class="ri-user-line text-white text-3xl"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-900 mb-2 counter" data-target="50000">0</div>
+                    <p class="text-gray-600">Happy Customers</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 bg-primary rounded-full flex items-center justify-center">
+                        <i class="ri-flight-takeoff-line text-white text-3xl"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-900 mb-2 counter" data-target="1200">0</div>
+                    <p class="text-gray-600">Flights Booked</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 bg-primary rounded-full flex items-center justify-center">
+                        <i class="ri-hotel-line text-white text-3xl"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-900 mb-2 counter" data-target="800">0</div>
+                    <p class="text-gray-600">Hotel Partners</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 bg-primary rounded-full flex items-center justify-center">
+                        <i class="ri-star-line text-white text-3xl"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-900 mb-2">4.9</div>
+                    <p class="text-gray-600">Average Rating</p>
+                </div>
+            </div>
+            <div class="mt-16 bg-white rounded-xl p-8 shadow-lg">
+                <h3 class="text-2xl font-semibold mb-6 text-center">Customer Satisfaction</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <span class="w-24 text-sm text-gray-600">Booking</span>
+                        <div class="flex-1 bg-gray-200 rounded-full h-3 mx-4">
+                            <div class="bg-primary h-3 rounded-full progress-bar" data-width="95"></div>
+                        </div>
+                        <span class="text-sm font-semibold">95%</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-24 text-sm text-gray-600">Service</span>
+                        <div class="flex-1 bg-gray-200 rounded-full h-3 mx-4">
+                            <div class="bg-primary h-3 rounded-full progress-bar" data-width="92"></div>
+                        </div>
+                        <span class="text-sm font-semibold">92%</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-24 text-sm text-gray-600">Value</span>
+                        <div class="flex-1 bg-gray-200 rounded-full h-3 mx-4">
+                            <div class="bg-primary h-3 rounded-full progress-bar" data-width="98"></div>
+                        </div>
+                        <span class="text-sm font-semibold">98%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Travel Packages Grid -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Already Booked Somewhere? Check Out Our Travel Packages</h2>
+                <p class="text-xl text-gray-600">Explore amazing destinations around the world</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="relative overflow-hidden rounded-xl card-hover group">
+                    <img src="https://readdy.ai/api/search-image?query=beautiful%20tropical%20beach%20paradise%20with%20crystal%20clear%20turquoise%20water%20white%20sand%20palm%20trees%20sunny%20day%20vacation%20destination%20caribbean%20resort%20luxury%20travel%20peaceful%20scenic%20landscape&width=400&height=300&seq=beach001&orientation=landscape"
+                        alt="Beach Paradise" class="w-full h-64 object-cover object-top group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">Beach Paradise</h3>
+                        <p class="text-lg">Starting from $899</p>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-xl card-hover group">
+                    <img src="https://readdy.ai/api/search-image?query=majestic%20mountain%20landscape%20with%20snow%20capped%20peaks%20alpine%20scenery%20adventure%20travel%20hiking%20destination%20natural%20beauty%20outdoor%20recreation%20scenic%20vista%20wilderness%20exploration&width=400&height=300&seq=mountain001&orientation=landscape"
+                        alt="Mountain Adventure" class="w-full h-64 object-cover object-top group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">Mountain Adventure</h3>
+                        <p class="text-lg">Starting from $1299</p>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-xl card-hover group">
+                    <img src="https://readdy.ai/api/search-image?query=vibrant%20city%20skyline%20at%20night%20with%20illuminated%20skyscrapers%20urban%20architecture%20modern%20metropolis%20city%20lights%20downtown%20district%20business%20center%20cosmopolitan%20atmosphere&width=400&height=300&seq=city001&orientation=landscape"
+                        alt="City Escape" class="w-full h-64 object-cover object-top group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">City Escape</h3>
+                        <p class="text-lg">Starting from $699</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Multi-Step Process Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">How It Works</h2>
+                <p class="text-xl text-gray-600">Book your perfect Vegas trip in just 3 simple steps</p>
+            </div>
+            <div class="relative">
+                <div class="absolute top-1/2 left-0 right-0 h-1 bg-gray-300 transform -translate-y-1/2 z-0">
+                    <div class="h-full bg-primary step-line"></div>
+                </div>
+                <div class="relative z-10 grid md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl p-8 text-center shadow-lg step-card">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="ri-search-line text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">1. Search & Compare</h3>
+                        <p class="text-gray-600">Browse through hundreds of flight and hotel options to find the perfect deal for your budget and preferences.</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-8 text-center shadow-lg step-card">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="ri-bookmark-line text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">2. Book Instantly</h3>
+                        <p class="text-gray-600">Secure your booking with our instant confirmation system. No waiting, no hassle - just immediate peace of mind.</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-8 text-center shadow-lg step-card">
+                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="ri-plane-line text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">3. Enjoy Your Trip</h3>
+                        <p class="text-gray-600">Pack your bags and get ready for an unforgettable Vegas experience with 24/7 customer support throughout your journey.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Booking Form Section -->
+    <section class="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white mb-4">Ready to Book Your Vegas Adventure?</h2>
+                <p class="text-xl text-blue-100">Fill out the form below and we'll find you the best deals</p>
+            </div>
+            <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                <form class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Departure City</label>
+                            <input type="text" placeholder="Enter your city" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Travel Dates</label>
+                            <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Number of Travelers</label>
+                            <div class="relative">
+                                <button type="button" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm text-left bg-white flex items-center justify-between">
+<span>2 Adults</span>
+<i class="ri-arrow-down-s-line"></i>
+</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Budget Range</label>
+                            <div class="relative">
+                                <button type="button" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm text-left bg-white flex items-center justify-between">
+<span>$500 - $1000</span>
+<i class="ri-arrow-down-s-line"></i>
+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Special Requests</label>
+                        <textarea placeholder="Any special requirements or preferences?" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm h-24 resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-primary hover:bg-secondary text-white py-4 text-lg font-semibold !rounded-button whitespace-nowrap transition-colors">
+Find My Perfect Deal
+</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+                <p class="text-xl text-gray-600">Everything you need to know about booking with us</p>
+            </div>
+            <div class="space-y-4">
+                <div class="border border-gray-200 rounded-lg accordion-item">
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 accordion-trigger">
+<span class="font-semibold text-gray-900">How far in advance should I book my Las Vegas trip?</span>
+<i class="ri-arrow-down-s-line text-gray-500 accordion-icon transition-transform"></i>
+</button>
+                    <div class="accordion-content px-6 pb-4">
+                        <p class="text-gray-600">We recommend booking at least 2-3 weeks in advance for the best deals. However, last-minute deals are also available if you're flexible with your travel dates.</p>
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-lg accordion-item">
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 accordion-trigger">
+<span class="font-semibold text-gray-900">Are there any hidden fees in your pricing?</span>
+<i class="ri-arrow-down-s-line text-gray-500 accordion-icon transition-transform"></i>
+</button>
+                    <div class="accordion-content px-6 pb-4">
+                        <p class="text-gray-600">No, we believe in transparent pricing. All taxes and fees are included in the displayed price. The only additional costs would be optional extras you choose to add.</p>
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-lg accordion-item">
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 accordion-trigger">
+<span class="font-semibold text-gray-900">Can I modify or cancel my booking?</span>
+<i class="ri-arrow-down-s-line text-gray-500 accordion-icon transition-transform"></i>
+</button>
+                    <div class="accordion-content px-6 pb-4">
+                        <p class="text-gray-600">Yes, most bookings can be modified or cancelled. Terms vary by airline and hotel, but we'll clearly show you the cancellation policy before you book.</p>
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-lg accordion-item">
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 accordion-trigger">
+<span class="font-semibold text-gray-900">Do you offer customer support during my trip?</span>
+<i class="ri-arrow-down-s-line text-gray-500 accordion-icon transition-transform"></i>
+</button>
+                    <div class="accordion-content px-6 pb-4">
+                        <p class="text-gray-600">Absolutely! Our 24/7 customer support team is available throughout your trip to help with any issues or questions that may arise.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-2xl font-['Pacifico'] mb-6">logo</h3>
+                    <p class="text-gray-400 mb-6">Your trusted partner for unforgettable Las Vegas experiences. Book with confidence and create memories that last a lifetime.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+<i class="ri-facebook-fill"></i>
+</a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+<i class="ri-twitter-fill"></i>
+</a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+<i class="ri-instagram-fill"></i>
+</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Flights</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Hotels</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Packages</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Activities</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Support</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Booking Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Contact Info</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="ri-phone-line mr-3"></i>
+                            <span class="text-gray-400">+1 (555) 123-4567</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="ri-mail-line mr-3"></i>
+                            <span class="text-gray-400">support@lasvegastravel.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="ri-map-pin-line mr-3"></i>
+                            <span class="text-gray-400">Las Vegas, Nevada</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2025 Las Vegas Travel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script id="parallax-animation">
+        document.addEventListener('DOMContentLoaded', function() {
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallax = document.querySelector('.parallax');
+                if (parallax) {
+                    const speed = scrolled * 0.5;
+                    parallax.style.transform = `translateY(${speed}px)`;
+                }
+                // Hero parallax effect
+                const heroSection = document.querySelector('.hero-section');
+                if (heroSection && scrolled < window.innerHeight) {
+                    const speed = scrolled * 0.3;
+                    heroSection.style.transform = `translateY(${speed}px)`;
+                }
+                // Scroll indicator fade out
+                const scrollIndicator = document.querySelector('.hero-scroll-indicator');
+                if (scrollIndicator) {
+                    const opacity = Math.max(0, 1 - (scrolled / 300));
+                    scrollIndicator.style.opacity = opacity;
+                }
+            });
+        });
+    </script>
+    <script id="counter-animation">
+        document.addEventListener('DOMContentLoaded', function() {
+            const counters = document.querySelectorAll('.counter');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        let current = 0;
+                        const increment = target / 100;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(timer);
+                            }
+                            counter.textContent = Math.floor(current).toLocaleString();
+                        }, 20);
+                        observer.unobserve(counter);
+                    }
+                });
+            });
+            counters.forEach(counter => observer.observe(counter));
+        });
+    </script>
+    <script id="progress-bars">
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const bar = entry.target;
+                        const width = bar.getAttribute('data-width');
+                        setTimeout(() => {
+                            bar.style.width = width + '%';
+                        }, 500);
+                        observer.unobserve(bar);
+                    }
+                });
+            });
+            progressBars.forEach(bar => observer.observe(bar));
+        });
+    </script>
+    <script id="step-animation">
+        document.addEventListener('DOMContentLoaded', function() {
+            const stepCards = document.querySelectorAll('.step-card');
+            const stepLine = document.querySelector('.step-line');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('animate-slide-up');
+                            if (index === 0 && stepLine) {
+                                stepLine.classList.add('animate');
+                            }
+                        }, index * 200);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            stepCards.forEach(card => observer.observe(card));
+        });
+    </script>
+    <script id="accordion-functionality">
+        document.addEventListener('DOMContentLoaded', function() {
+            const accordionTriggers = document.querySelectorAll('.accordion-trigger');
+            accordionTriggers.forEach(trigger => {
+                trigger.addEventListener('click', function() {
+                    const item = this.parentElement;
+                    const content = item.querySelector('.accordion-content');
+                    const icon = this.querySelector('.accordion-icon');
+                    const isOpen = content.classList.contains('open');
+                    document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+                    document.querySelectorAll('.accordion-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+                    if (!isOpen) {
+                        content.classList.add('open');
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+        });
+    </script>
+    <script id="scroll-animations">
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-slide-up');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            const animateElements = document.querySelectorAll('.card-hover, section h2, section p');
+            animateElements.forEach(el => observer.observe(el));
+            // Hero button click animation
+            const heroButton = document.querySelector('.hero-button');
+            if (heroButton) {
+                heroButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // Create ripple effect
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    ripple.classList.add('ripple');
+                    this.appendChild(ripple);
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            }
+            // Add ripple effect styles
+            const style = document.createElement('style');
+            style.textContent = `
+.ripple {
+position: absolute;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.3);
+transform: scale(0);
+animation: rippleEffect 0.6s linear;
+pointer-events: none;
+}
+@keyframes rippleEffect {
+to {
+transform: scale(2);
+opacity: 0;
+}
+}
+`;
+            document.head.appendChild(style);
+        });
+    </script>
+
+    <script id="video-functionality">
+        document.addEventListener('DOMContentLoaded', function() {
+            // Video modal functionality
+            const videoBtn = document.querySelector('.hero-video-btn');
+            const videoModal = document.querySelector('.video-modal');
+            const videoClose = document.querySelector('.video-close');
+            const modalVideo = document.querySelector('.modal-video');
+
+            if (videoBtn && videoModal) {
+                videoBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    videoModal.classList.add('active');
+                    if (modalVideo) {
+                        modalVideo.play();
+                    }
+                });
+            }
+
+            if (videoClose && videoModal) {
+                videoClose.addEventListener('click', function() {
+                    videoModal.classList.remove('active');
+                    if (modalVideo) {
+                        modalVideo.pause();
+                        modalVideo.currentTime = 0;
+                    }
+                });
+            }
+
+            // Close modal on background click
+            if (videoModal) {
+                videoModal.addEventListener('click', function(e) {
+                    if (e.target === videoModal) {
+                        videoModal.classList.remove('active');
+                        if (modalVideo) {
+                            modalVideo.pause();
+                            modalVideo.currentTime = 0;
+                        }
+                    }
+                });
+            }
+
+            // Video performance optimization
+            const floatingVideos = document.querySelectorAll('.floating-video video');
+            const heroVideo = document.querySelector('.hero-video');
+
+            // Pause videos when not in viewport
+            const videoObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const video = entry.target;
+                    if (entry.isIntersecting) {
+                        video.play().catch(e => console.log('Video play failed:', e));
+                    } else {
+                        video.pause();
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            floatingVideos.forEach(video => {
+                videoObserver.observe(video);
+                // Set random start times for variety
+                video.currentTime = Math.random() * 10;
+            });
+
+            if (heroVideo) {
+                videoObserver.observe(heroVideo);
+            }
+
+            // Floating video hover effects
+            floatingVideos.forEach((video, index) => {
+                const container = video.parentElement;
+                container.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1)';
+                    this.style.zIndex = '20';
+                    this.style.opacity = '1';
+                });
+                container.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.zIndex = '10';
+                    this.style.opacity = index % 2 === 0 ? '0.7' : '0.6';
+                });
+            });
+
+            // Video frame click interactions
+            const videoFrames = document.querySelectorAll('[class*="video-frame"]');
+            videoFrames.forEach(frame => {
+                frame.addEventListener('click', function() {
+                    // Create pulse effect
+                    this.style.animation = 'none';
+                    setTimeout(() => {
+                        this.style.animation = '';
+                    }, 10);
+
+                    // Add temporary glow effect
+                    this.style.boxShadow = '0 0 20px rgba(255, 255, 255, 0.8)';
+                    setTimeout(() => {
+                        this.style.boxShadow = '';
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+    <script>
+        ! function(t, e) {
+            var o, n, p, r;
+            e.__SV || (window.posthog = e, e._i = [], e.init = function(i, s, a) {
+                function g(t, e) {
+                    var o = e.split(".");
+                    2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function() {
+                        t.push([e].concat(Array.prototype.slice.call(arguments, 0)))
+                    }
+                }(p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r);
+                var u = e;
+                for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function(t) {
+                        var e = "posthog";
+                        return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e
+                    }, u.people.toString = function() {
+                        return u.toString(1) + ".people (stub)"
+                    }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "), n = 0; n < o.length; n++) g(u, o[n]);
+                e._i.push([i, s, a])
+            }, e.__SV = 1)
+        }(document, window.posthog || []);
+        posthog.init('phc_t9tkQZJiyi2ps9zUYm8TDsL6qXo4YmZx0Ot5rBlAlEd', {
+            api_host: 'https://us.i.posthog.com',
+            autocapture: false,
+            capture_pageview: false,
+            capture_pageleave: false,
+            capture_performance: {
+                web_vitals: false,
+            },
+            rageclick: false,
+        })
+        window.shareKey = '3nOS94rwJXlMnP5csHng7A';
+        window.host = /*'readdy.ai';*/
+    </script>
+    </script>
+</body>
+
+</html>
